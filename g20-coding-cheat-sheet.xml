@@ -1,31 +1,972 @@
 <?xml version="1.0" encoding="utf-8"?>
-<bmw_coding_notes vehicle="BMW" status="draft">
-  <metadata>
-    <title>BMW Coding Notes</title>
-    <head_unit>HU_xxx</head_unit>
-    <notes>Replace HU_xxx with your specific head unit identifier before applying.</notes>
-  </metadata>
-  <coding_entries>
-    <entry id="steering_wheel_heating_auto" category="comfort">
-      <module>HU_xxx</module>
-      <feature>Steering wheel heating auto-activation</feature>
-      <parameter>STH_AUTO_AKTIVIERUNG</parameter>
-      <value>aktiv</value>
-      <description>Auto-activates steering wheel heating in cold conditions.</description>
-    </entry>
-    <entry id="seat_heating_auto" category="comfort">   
-      <module>HU_xxx</module>
-      <feature>Seat heating auto-activation</feature>
-      <parameter>SITZHEIZUNG_AUTO_AKTIVIERUNG</parameter>
-      <value>aktiv</value>
-      <description>Auto-activates seat heating in cold conditions.</description>
-    </entry>
-    <entry id="seat_ventilation_auto" category="comfort">
-      <module>HU_xxx</module>
-      <feature>Seat cooling/ventilation auto-activation</feature>
-      <parameter>SITZBELUEFTUNG_AUTO_AKTIVIERUNG</parameter>
-      <value>aktiv</value>
-      <description>Auto-activates seat ventilation/cooling in warm conditions.</description>
-    </entry>
-  </coding_entries>
-</bmw_coding_notes>
+<!-- BMW Coding Notes (draft). Replace HU_xxx with your specific head unit identifier before applying. Empty id, start, end and mask values are unknown: fill them in from the car's CAFD. -->
+<!-- Modules 7083, 3E52, 42C1, 3D14, 40F8 and 40F9 are from the G05 X5 MY21 coding sheet, every code once. Their group, start, end and mask values are from Kadir Ravshanov's sheet.
+     Traffic Light Assistant needs aSLA coding and 'Automatically adjust speed' active in iDrive.
+     Tested on i-step 07/2020: confirmed working in DE, US, UK. Does not work AUSY. Tested on i-step 11/2020: confirmed working in UK. -->
+<FDL>
+  <cafd id="" name="HU_xxx" author="Alijan Adeli">
+    <code description="Steering wheel heating auto-activation: Auto-activates steering wheel heating in cold conditions.">
+      <group id="">
+        <function start="" end="" comment="STH_AUTO_AKTIVIERUNG" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Seat heating auto-activation: Auto-activates seat heating in cold conditions.">
+      <group id="">
+        <function start="" end="" comment="SITZHEIZUNG_AUTO_AKTIVIERUNG" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Seat cooling/ventilation auto-activation: Auto-activates seat ventilation/cooling in warm conditions.">
+      <group id="">
+        <function start="" end="" comment="SITZBELUEFTUNG_AUTO_AKTIVIERUNG" mask="">aktiv</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00007083" name="BDC_BODY3" author="Alijan Adeli">
+    <code description="aSLA (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="AUTOMATISCH" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Forwardlooking (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="STRECKEN_VERLAUF" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Speed adjustment (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="VORAUSSCHAU" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Offset Slowly for speed assistant (SLA) In City (default: nicht_aktiv; &gt;=1907)">
+      <group id="">
+        <function start="" end="" comment="VOFFSET_LANGSAM" mask="">gen_1</function>
+      </group>
+    </code>
+    <code description="Offset In City (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="VOFFSET" mask="">gen_1</function>
+      </group>
+    </code>
+    <code description="Traffic Light Assistant (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="AMPELN" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Traffic Lights (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="AMPEL_ASSISTENT" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Reminder to set off again after light turns green (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="ANFAHR_ERINNERUNG" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Emergency lane formation (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="AUSFAHRTEN" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="DEFAULT_EINSTELLUNG_STL_BEI_TFL">
+      <group id="">
+        <function start="" end="" comment="DEFAULT_EINSTELLUNG_STL_BEI_TFL" mask="">aktiviert</function>
+      </group>
+    </code>
+    <code description="Menu option to adjust distance based on situation (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="SITUATIVER_ABSTAND" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Enable/Disable undertaking (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="EINSEITIG_VORBEIFAHREN" mask="">aktiv</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00003E52" name="HU_MGU" author="Alijan Adeli">
+    <code description="SLAAUTOMATISCH (default: nicht_aktiv)">
+      <group id="300A">
+        <function start="14" end="14" comment="SLAAUTOMATISCH" mask="00110000b">gen_01</function>
+      </group>
+    </code>
+    <code description="STRECKENVERLAUF (default: nicht_aktiv)">
+      <group id="300A">
+        <function start="10" end="10" comment="STRECKENVERLAUF" mask="10000000b">gen_01</function>
+      </group>
+    </code>
+    <code description="VORAUSSCHAU (default: nicht_aktiv)">
+      <group id="300A">
+        <function start="13" end="13" comment="VORAUSSCHAU" mask="00001100b">gen_01</function>
+      </group>
+    </code>
+    <code description="Offset In City (default: nicht_aktiv; &gt;=1907)">
+      <group id="300A">
+        <function start="14" end="14" comment="VOFFSET" mask="11000000b">gen_1</function>
+      </group>
+    </code>
+    <code description='This flag describes whether Sight and Intention ("Sicht und Absicht") is built in or not (default: nicht_aktiv)'>
+      <group id="">
+        <function start="" end="" comment="SICHT_ABSICHT" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Control active DCA function depending on SA's in vehicle order including country control (default: nicht_aktiv)">
+      <group id="">
+        <function start="" end="" comment="DCA_STEUERUNG" mask="">DCA_aktiv</function>
+      </group>
+    </code>
+    <code description="ADAS_2DH_HORIZON_EXTENSION">
+      <group id="">
+        <function start="" end="" comment="ADAS_2DH_HORIZON_EXTENSION" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="ADAS_OUTPUT_LANE_POS">
+      <group id="">
+        <function start="" end="" comment="ADAS_OUTPUT_LANE_POS" mask="">aktiv</function>
+      </group>
+    </code>
+    <code description="Traffic Light Assistant">
+      <group id="300A">
+        <function start="17" end="17" comment="AMPELASSISTENT" mask="00110000b">gen_1</function>
+      </group>
+    </code>
+    <code description="Traffic Lights">
+      <group id="300A">
+        <function start="16" end="16" comment="AMPELN" mask="01100000b">gen_1</function>
+      </group>
+    </code>
+    <code description="Reminder to set off again after light turns green">
+      <group id="300A">
+        <function start="17" end="17" comment="ANFAHRERINNERUNG" mask="11000000b">gen_1</function>
+      </group>
+    </code>
+    <code description="Enable/Disable undertaking">
+      <group id="300A">
+        <function start="14" end="14" comment="EINSEITIGVORBEIFAHREN" mask="00000011b">gen_1</function>
+      </group>
+    </code>
+    <code description="Option to form emergency lane">
+      <group id="300A">
+        <function start="19" end="19" comment="RETTUNGSGASSE" mask="00000100b">aktiv</function>
+      </group>
+    </code>
+    <code description="Highway exit assistant - unsupported (default: nicht_aktiv; warning: activating this coding in conjunction with qman (SAS3) enables highway exit assistant, but with unpredictable results)">
+      <group id="">
+        <function start="" end="" comment="AUSFAHRTEN" mask="">gen_1</function>
+      </group>
+    </code>
+    <code description="Menu option to adjust distance based on situation">
+      <group id="300A">
+        <function start="16" end="16" comment="SITUATIVERABSTAND" mask="00000110b">gen_1</function>
+      </group>
+    </code>
+    <code description="Route planning (default: gen_0)">
+      <group id="300A">
+        <function start="18" end="18" comment="STRECKENVERLAUF_GENERATION" mask="00000011b">gen_1</function>
+      </group>
+    </code>
+    <code description="Offset Slowly for speed assistant (SLA) In City (default: nicht_aktiv)">
+      <group id="300A">
+        <function start="15" end="15" comment="VOFFSET_LANGSAM" mask="11000000b">gen_1</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000042C1" name="SAS3" author="Alijan Adeli">
+    <code description="C_SLA_Anzeige_Zusatztexte (default: Nr000_deaktiviert)">
+      <group id="3001">
+        <function start="167" end="167" comment="C_SLA_Anzeige_Zusatztexte" mask="11111111b">Nr001_aktiviert</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Active Countries (default: 0F90F8600)">
+      <group id="3000">
+        <function start="112" end="115" comment="C_SLA_aSLA_Land_Aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Perspective Active Countries (default: FBDF87C0)">
+      <group id="3000">
+        <function start="116" end="119" comment="C_SLA_Vorausschau_Land_Aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Distance Control Active Countries (default: FFCF9FF8)">
+      <group id="3000">
+        <function start="131" end="134" comment="C_SLA_Streckenregelung_Land_Aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Distance Control enabled (default: NR001_vorhanden)">
+      <group id="3000">
+        <function start="93" end="93" comment="C_SLA_Streckenregelung_vorhanden" mask="11111111b">NR_002_vorhanden_SLA_entkoppelt</function>
+      </group>
+    </code>
+    <code description="C_SLA_aSLA_vorhanden (default: Nr000_nicht_vorhanden)">
+      <group id="3000">
+        <function start="130" end="130" comment="C_SLA_aSLA_vorhanden" mask="11111111b">Nr001_vorhanden</function>
+      </group>
+    </code>
+    <code description="Highway exit assistant">
+      <group id="3000">
+        <function start="183" end="183" comment="C_QmaN_Vorhanden" mask="11111111b">nr001_vorhanden</function>
+      </group>
+    </code>
+    <code description="Option to form emergency lane">
+      <group id="3000">
+        <function start="192" end="192" comment="C_RGA_Funktion" mask="11111111b">Nr001_aktiviert</function>
+      </group>
+    </code>
+    <code description="Undertaking options">
+      <group id="3001">
+        <function start="160" end="160" comment="C_Rechtsueberholen_verbieten" mask="11111111b">Nr001_aktiviert [01]</function>
+      </group>
+    </code>
+    <code description="Urban Cruise Control - needed with TLA">
+      <group id="3000">
+        <function start="178" end="178" comment="C_UCC_vorhanden" mask="11111111b">Nr001_vorhanden [01]</function>
+      </group>
+    </code>
+    <code description="EM_AdasIntegration_AdasExtendedPdu">
+      <group id="">
+        <function start="" end="" comment="EM_AdasIntegration_AdasExtendedPdu" mask="">enabled [01]</function>
+      </group>
+    </code>
+    <code description="EM_ElectronicHorizon_MostProbablePathBending">
+      <group id="">
+        <function start="" end="" comment="EM_ElectronicHorizon_MostProbablePathBending" mask="">kParameterSet01 [01]</function>
+      </group>
+    </code>
+    <code description="Sets the capability by country for TLA/UCC, emergency lane">
+      <group id="3000">
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv" mask="11111111b">FFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Highway exit assistant (default: FA, C3, 81, F8)">
+      <group id="3000">
+        <function start="184" end="187" comment="C_SLA_QmaN_Land_aktiv" mask="11111111b">FFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Further sets TLA/UCC to allow auto acceptance, emergency lane">
+      <group id="3000">
+        <function start="188" end="191" comment="C_SLA_aUCC_Land_aktiv" mask="11111111b">FFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Option to form emergency lane">
+      <group id="3000">
+        <function start="193" end="196" comment="C_RGA_Land_aktiv" mask="11111111b">FFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Option to form emergency lane">
+      <group id="3000">
+        <function start="197" end="200" comment="C_RGA_Seitenwahl_links_Land_aktiv" mask="11111111b">FFFFFFFF</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00003D14" name="DSC_VIP_IB4" author="Alijan Adeli">
+    <code description="C_SLA_Anzeige_Zusatztexte (default: Nr000_deaktiviert)">
+      <group id="3020">
+        <function start="144" end="144" comment="C_SLA_Anzeige_Zusatztexte" mask="11111111b">Nr001_aktiviert</function>
+      </group>
+    </code>
+    <code description="C_SLA_aSLA_vorhanden (default: Nr000_nicht_vorhanden)">
+      <group id="3020">
+        <function start="117" end="117" comment="C_SLA_aSLA_vorhanden" mask="11111111b">Nr001_vorhanden</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Automatic Countries active (default: 0F90F8600; Prob not needed for UK)">
+      <group id="3020">
+        <function start="111" end="114" comment="C_SLA_aSLA_Land_Aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Perspective Active Countries (default: FBDF87C0)">
+      <group id="3020">
+        <function start="210" end="213" comment="C_SLA_Vorausschau_Land_Aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Distance Control enabled (default: NR001_vorhanden; requires &gt;=1907)">
+      <group id="3020">
+        <function start="215" end="215" comment="C_SLA_Streckenregelung_vorhanden" mask="11111111b">NR_002_vorhanden_SLA_entkoppelt</function>
+      </group>
+    </code>
+    <code description="Speed Limit Assistant Distance Control Active Countries (default: FFCF9FF8; Prob not needed for UK)">
+      <group id="3020">
+        <function start="216" end="219" comment="C_SLA_Streckenregelung_Land_Aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+    <code description="EM_ElectronicHorizon_MostProbablePathBending (2007, 6U3 (live cockpit pro))">
+      <group id="">
+        <function start="" end="" comment="EM_ElectronicHorizon_MostProbablePathBending" mask="">kParameterSet01</function>
+      </group>
+    </code>
+    <code description="EM_AdasIntegration_AdasExtendedPdu (2007, 6U3 (live cockpit pro))">
+      <group id="">
+        <function start="" end="" comment="EM_AdasIntegration_AdasExtendedPdu" mask="">enabled</function>
+      </group>
+    </code>
+    <code description="Sets the capability by country for TLA/UCC (default: Nr000_Bausteinpartitionierung; probably not needed)">
+      <group id="3020">
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv" mask="11111111b">0xFFFFFFFF</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000040F8" name="KAFAS4" author="Alijan Adeli">
+    <code description="activates full region unlock for GWW and WWA - needs FSC (default: Baustand_1903)">
+      <group id="">
+        <function start="" end="" comment="VFW_COUNTRY_VARIANT_MODE" mask="">FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000040F9" name="KAFAS4" author="Alijan Adeli">
+    <code description="Lane Departure Warning activation threshold (&gt;=2007, reduces LDW if only 1 lane boundary detected)">
+      <group id="">
+        <function start="" end="" comment="LDW_C_ELKA_DEB_DSI_DEACT_LMRE" mask="">TRUE</function>
+      </group>
+    </code>
+    <code description="Lane Departure Warning activation threshold (&gt;=2007, reduces LDW if only 1 lane boundary detected)">
+      <group id="">
+        <function start="" end="" comment="LDW_C_ELKA_DEB_DSI_ACTIV_LMRE" mask="">TRUE</function>
+      </group>
+    </code>
+    <code description="LDW_C_RB_TYPE_NODSI_BITMASK (&gt;=2007)">
+      <group id="">
+        <function start="" end="" comment="LDW_C_RB_TYPE_NODSI_BITMASK" mask="">initwert - 15,00</function>
+      </group>
+    </code>
+  </cafd>
+  <!-- Copied unchanged from Kadir Ravshanov's sheet: every code marked G020 or S18A (the i-step family of the G20). -->
+  <cafd id="00001D92" name="FZD__35" author="Kadir Ravshanov">
+    <code description="Disable OBD2 Alarm" series="S18A">
+      <group id="3002">
+        <function start="6" end="6" comment="OBD_Alarm" mask="00001000b">00</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00001DF8" name="BDC_BODY3" author="Kadir Ravshanov">
+    <code description="(1/2) Enable GFHB - Anti-dazzle headlights" series="S18A">
+      <group id="3531">
+        <function start="190" end="190" comment="C_AFS_ECO_LEVEL_3_ENA" mask="00000100b">01</function>
+        <function start="190" end="190" comment="C_AFS_ENA" mask="00000001b">01</function>
+      </group>
+      <group id="3530">
+        <function start="245" end="245" comment="C_BLC_PRE_ENA" mask="00000001b">01</function>
+        <function start="44" end="46" comment="LUT_FLC_FORWARDLIGHTING_Y" mask="11111111b">AFS</function>
+      </group>
+      <group id="3532">
+        <function start="192" end="192" comment="C_CLC_CURV_V2" mask="11111111b">23</function>
+        <function start="193" end="193" comment="C_CLC_CURV_V3" mask="11111111b">28</function>
+        <function start="186" end="186" comment="C_CLC_EXT_ENA" mask="00110000b">01</function>
+        <function start="214" end="214" comment="C_HBA_DIM_ENA" mask="00000100b">01</function>
+        <function start="217" end="217" comment="C_HBA_GFHBA_ENA_V_HI" mask="11111111b">3C</function>
+        <function start="214" end="214" comment="C_HBA_GFHB_ENA" mask="00000010b">01</function>
+        <function start="93" end="123" comment="LUT_AFS_CODRV_HOR" mask="11111111b">standard/init</function>
+        <function start="62" end="92" comment="LUT_AFS_DRV_HOR" mask="11111111b">F040_G005_AHL/G015_G020_Laser</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00002742" name="DME_BAC2" author="Kadir Ravshanov">
+    <code description="[DIAG] Enable Auto Start Stop Memory" series="S18A">
+      <group id="3020">
+        <function start="19" end="19" comment="TCM_MSA_MEMORY" mask="00000010b">01</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00003D14" name="DSC_VIP" author="Kadir Ravshanov">
+    <code description="ENABLE Speed Limit Assist (aSLA). Req ID7 and 11-20 I-Step. See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G011,G015,G020">
+      <group id="3020">
+        <function start="111" end="114" comment="C_SLA_aSLA_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="117" end="117" comment="C_SLA_aSLA_vorhanden - Nr001_vorhanden" mask="11111111b">01</function>
+        <function start="144" end="144" comment="C_SLA_Anzeige_Zusatztexte - Nr001_aktiviert" mask="11111111b">01</function>
+        <function start="210" end="213" comment="C_SLA_Vorausschau_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="215" end="215" comment="C_SLA_Streckenregelung_vorhanden - NR_002_vorhanden_SLA_entkoppelt" mask="11111111b">02</function>
+        <function start="216" end="219" comment="C_SLA_Streckenregelung_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Speed Limit Assist (aSLA). See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G011,G015,G020">
+      <group id="3020">
+        <function start="111" end="114" comment="C_SLA_aSLA_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">F9, 0F, 86, 00</function>
+        <function start="117" end="117" comment="C_SLA_aSLA_vorhanden - Nr001_vorhanden" mask="11111111b">00</function>
+        <function start="144" end="144" comment="C_SLA_Anzeige_Zusatztexte - Nr001_aktiviert" mask="11111111b">01</function>
+        <function start="210" end="213" comment="C_SLA_Vorausschau_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FB, DF, AF, C0</function>
+        <function start="215" end="215" comment="C_SLA_Streckenregelung_vorhanden - NR_002_vorhanden_SLA_entkoppelt" mask="11111111b">00</function>
+        <function start="216" end="219" comment="C_SLA_Streckenregelung_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">F9, 0F, 86, 00</function>
+      </group>
+    </code>
+    <code description="ENABLE Traffic Light Assistant (TLA). Req ID7, 11-20 I-Step, and aSLA. See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G011,G015,G020">
+      <group id="3020">
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Traffic Light Assistant (TLA). See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G011,G015,G020">
+      <group id="3020">
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv - Nr000_Bausteinpartitionierung" mask="11111111b">00, 00, 00, 00</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00003D78" name="DSC_VIP" author="Kadir Ravshanov">
+    <code description="ENABLE Speed Limit Assist (aSLA). Req ID7 and 11-20 I-Step. See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G020">
+      <group id="3020">
+        <function start="111" end="114" comment="C_SLA_aSLA_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="117" end="117" comment="C_SLA_aSLA_vorhanden - Nr001_vorhanden" mask="11111111b">01</function>
+        <function start="144" end="144" comment="C_SLA_Anzeige_Zusatztexte - Nr001_aktiviert" mask="11111111b">01</function>
+        <function start="210" end="213" comment="C_SLA_Vorausschau_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="215" end="215" comment="C_SLA_Streckenregelung_vorhanden - NR_002_vorhanden_SLA_entkoppelt" mask="11111111b">02</function>
+        <function start="216" end="219" comment="C_SLA_Streckenregelung_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Speed Limit Assist (aSLA). See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G020">
+      <group id="3020">
+        <function start="111" end="114" comment="C_SLA_aSLA_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">F9, 0F, 86, 00</function>
+        <function start="117" end="117" comment="C_SLA_aSLA_vorhanden - Nr001_vorhanden" mask="11111111b">00</function>
+        <function start="144" end="144" comment="C_SLA_Anzeige_Zusatztexte - Nr001_aktiviert" mask="11111111b">01</function>
+        <function start="210" end="213" comment="C_SLA_Vorausschau_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FB, DF, AF, C0</function>
+        <function start="215" end="215" comment="C_SLA_Streckenregelung_vorhanden - NR_002_vorhanden_SLA_entkoppelt" mask="11111111b">00</function>
+        <function start="216" end="219" comment="C_SLA_Streckenregelung_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">F9, 0F, 86, 00</function>
+      </group>
+    </code>
+    <code description="ENABLE Traffic Light Assistant (TLA). Req ID7, 11-20 I-Step, and aSLA. See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G020">
+      <group id="3020">
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Traffic Light Assistant (TLA). See 7083, MGU, DSC 3D14 (4/4)" series="G005,G007,G020">
+      <group id="3020">
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv - Nr000_Bausteinpartitionierung" mask="11111111b">00, 00, 00, 00</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00003E52" name="HU_MGU" author="Kadir Ravshanov">
+    <code description="ENABLE Auto Speed Limit Assist (aSLA). Req ID7 and 11-20 I-Step. See 7083, SAS3 42C1, DSC 3D14 (2/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="300A">
+        <function start="10" end="10" comment="STRECKENVERLAUF - gen_01" mask="10000000b">01</function>
+        <function start="13" end="13" comment="VORAUSSCHAU - gen_01" mask="00001100b">01</function>
+        <function start="14" end="14" comment="SLAAUTOMATISCH - gen_01" mask="00110000b">01</function>
+        <function start="14" end="14" comment="VOFFSET - gen_1" mask="11000000b">01</function>
+        <function start="15" end="15" comment="VOFFSET_LANGSAM - gen_1" mask="11000000b">01</function>
+        <function start="18" end="18" comment="STRECKENVERLAUF_GENERATION - gen_1" mask="00000011b">01</function>
+      </group>
+    </code>
+    <code description="DISABLE Auto Speed Limit Assist (aSLA). See 7083, SAS3 42C1, DSC 3D14 (2/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="300A">
+        <function start="10" end="10" comment="STRECKENVERLAUF - gen_01" mask="10000000b">01</function>
+        <function start="13" end="13" comment="VORAUSSCHAU - gen_01" mask="00001100b">00</function>
+        <function start="14" end="14" comment="SLAAUTOMATISCH - gen_01" mask="00110000b">00</function>
+        <function start="14" end="14" comment="VOFFSET - gen_1" mask="11000000b">00</function>
+        <function start="15" end="15" comment="VOFFSET_LANGSAM - gen_1" mask="11000000b">00</function>
+        <function start="18" end="18" comment="STRECKENVERLAUF_GENERATION - gen_1" mask="00000011b">01</function>
+      </group>
+    </code>
+    <code description="ENABLE Traffic Light Assistant (TLA). Req ID7, 11-20 I-Step, and aSLA. See 7083, SAS3 42C1, DSC 3D14 (2/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="300A">
+        <function start="16" end="16" comment="AMPELN - gen_01" mask="01100000b">01</function>
+        <function start="17" end="17" comment="AMPELASSISTENT - gen_01" mask="00110000b">01</function>
+        <function start="17" end="17" comment="ANFAHRERINNERUNG - gen_01" mask="11000000b">01</function>
+      </group>
+    </code>
+    <code description="DISABLE Traffic Light Assistant (TLA). See 7083, SAS3 42C1, DSC 3D14 (2/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="300A">
+        <function start="16" end="16" comment="AMPELN - gen_01" mask="01100000b">00</function>
+        <function start="17" end="17" comment="AMPELASSISTENT - gen_01" mask="00110000b">00</function>
+        <function start="17" end="17" comment="ANFAHRERINNERUNG - gen_01" mask="11000000b">00</function>
+      </group>
+    </code>
+    <code description="ENABLE Driver Assistant Pro (DAP) - New Features. See BDC, SAS3 (2/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="300A">
+        <function start="14" end="14" comment="EINSEITIGVORBEIFAHREN - Undertaking gen_1" mask="00000011b">01</function>
+        <function start="19" end="19" comment="RETTUNGSGASSE - Emergency Lane Formation aktiv" mask="00000100b">01</function>
+        <function start="16" end="16" comment="SITUATIVERABSTAND - Adjust Distance Menu gen_1" mask="00000110b">01</function>
+      </group>
+    </code>
+    <code description="DISABLE Driver Assistant Pro (DAP) - New Features. See BDC, SAS3 (2/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="300A">
+        <function start="14" end="14" comment="EINSEITIGVORBEIFAHREN - Undertaking gen_1" mask="00000011b">00</function>
+        <function start="19" end="19" comment="RETTUNGSGASSE - Emergency Lane Formation aktiv" mask="00000100b">00</function>
+        <function start="16" end="16" comment="SITUATIVERABSTAND - Adjust Distance Menu gen_1" mask="00000110b">01</function>
+      </group>
+    </code>
+    <code description="Disable Night Vision Legal Disclaimer" series="S18A">
+      <group id="300A">
+        <function start="12" end="12" comment="MACRO_NIVICAM_LDISCLAIMER" mask="11111111b">00</function>
+      </group>
+    </code>
+    <code description="Disable Camera Legal Disclaimer" series="S18A">
+      <group id="300B">
+        <function start="1" end="1" comment="MACRO_CAM_LEGALDISCLAIMER" mask="11111111b">kein_ld</function>
+      </group>
+    </code>
+    <code description="HUD Distance Info" series="S18A">
+      <group id="3000">
+        <function start="29" end="29" comment="HUD_DISTANCE_INFO" mask="00000001b">aktiv</function>
+      </group>
+    </code>
+    <code description="Disable Legal Disclaimer Time" series="S18A">
+      <group id="3000">
+        <function start="3" end="3" comment="LEGAL_DISCLAIMER_TIME" mask="11111111b">kein_ld</function>
+      </group>
+    </code>
+    <code description="[1/2] Enable Video In Motion - must do physical button combo to enable after coding. See Bimmerpost G07 forum in comment." series="S18A">
+      <group id="3000">
+        <function start="53" end="53" comment="VIDEO_SPEEDLOCK_CONDITION" mask="00000111b">none</function>
+        <function start="49" end="49" comment="SPEEDLOCK_FREISCHALTMENU" mask="10000000b">aktiv</function>
+        <function start="40" end="40" comment="SPEEDLOCK_SPEEDVALUE_MIN" mask="00011111b">nicht_aktiv</function>
+        <function start="39" end="39" comment="SPEEDLOCK_SPEEDVALUE_MAX" mask="00111111b">nicht_aktiv</function>
+      </group>
+    </code>
+    <code description="[2/2] Enable Video In Motion - must do physical button combo to enable after coding. See Bimmerpost G07 forum in comment." series="S18A">
+      <group id="3006">
+        <function start="14" end="14" comment="SPEEDLOCK_X_KMH_MIN" mask="11111111b">nicht_aktiv</function>
+        <function start="13" end="13" comment="SPEEDLOCK_X_KMH_MAX" mask="11111111b">nicht_aktiv</function>
+      </group>
+    </code>
+    <code description="Enable 5 click blinker option in Exterior Lighting settings" series="S18A">
+      <group id="3000">
+        <function start="0" end="0" comment="5_FACH_TIPPBLINKEN" mask="00000100b">aktiv</function>
+      </group>
+    </code>
+    <code description="Change Startup Emblem to BMW M" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="STARTUP_EMBLEM" mask="00011110b">bmw_m</function>
+      </group>
+    </code>
+    <code description="Change Startup Emblem to Rolls Royce" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="STARTUP_EMBLEM" mask="00011110b">rr</function>
+      </group>
+    </code>
+    <code description="Change Startup Emblem to Alpina" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="STARTUP_EMBLEM" mask="00011110b">alpina</function>
+      </group>
+    </code>
+    <code description="Change Startup Emblem to BMW" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="STARTUP_EMBLEM" mask="00011110b">bmw</function>
+      </group>
+    </code>
+    <code description="Change Startup Emblem to BMWi" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="STARTUP_EMBLEM" mask="00011110b">bmw_i</function>
+      </group>
+    </code>
+    <code description="Enable tire temperature and pressure display" series="S18A">
+      <group id="3000">
+        <function start="20" end="20" comment="RDC_DRUCK_TEMP" mask="00000011b">druck_und_temperatur</function>
+      </group>
+    </code>
+    <code description="Change played sound signal set to BMW [Not working on i-Step 2019.03.xx]" series="S18A">
+      <group id="3002">
+        <function start="2" end="2" comment="BRAND" mask="01110000b">bmw</function>
+      </group>
+    </code>
+    <code description="Change played sound signal set to Mini [Not working on i-Step 2019.03.xx]" series="S18A">
+      <group id="3002">
+        <function start="2" end="2" comment="BRAND" mask="01110000b">mini</function>
+      </group>
+    </code>
+    <code description="Change played sound signal set to BMWi [Not working on i-Step 2019.03.xx]" series="S18A">
+      <group id="3002">
+        <function start="2" end="2" comment="BRAND" mask="01110000b">bmw_i</function>
+      </group>
+    </code>
+    <code description="Change played sound signal set to Rolls Royce [Not working on i-Step 2019.03.xx]" series="S18A">
+      <group id="3002">
+        <function start="2" end="2" comment="BRAND" mask="01110000b">rolls_royce</function>
+      </group>
+    </code>
+    <code description="Disable Volume Popup Display" series="S18A">
+      <group id="3002">
+        <function start="0" end="0" comment="VOLUME_POPUP_DISPLAY" mask="10000000b">nicht_aktiv</function>
+      </group>
+    </code>
+    <code description="Change max volume retention to 50 percent" series="S18A">
+      <group id="3002">
+        <function start="1" end="1" comment="VOLUME_MAX_ON" mask="11111111b">32</function>
+      </group>
+    </code>
+    <code description="[2/2] Enable Sport Plus menu option" series="S18A">
+      <group id="3008">
+        <function start="0" end="0" comment="FES_SPORT_EXPERT" mask="00000100b">01</function>
+      </group>
+    </code>
+    <code description="[2/2] Enable Comfort Plus menu option" series="S18A">
+      <group id="3008">
+        <function start="0" end="0" comment="FES_COMFORT_PLUS" mask="00100000b">01</function>
+        <function start="3" end="3" comment="ECO_CONF_ATTENUATION_COMFPLUS" mask="00100000b">01</function>
+        <function start="3" end="3" comment="ECO_CONF_STEERING_COMFPLUS" mask="01000000b">01</function>
+      </group>
+    </code>
+    <code description="[SAIL] Enable Sailing Mode in Eco Pro" series="S18A">
+      <group id="3008">
+        <function start="4" end="4" comment="GLOBAL_CONF_SAILING" mask="00000100b">01</function>
+        <function start="4" end="4" comment="EFF_DYN_SAILING" mask="00010000b">01</function>
+      </group>
+      <group id="3009">
+        <function start="1" end="1" comment="SAILING_COUNTER" mask="00000010b">01</function>
+      </group>
+    </code>
+    <code description="[WIP][2/3] Enable Automatic Lane Change Assistant" series="S18A">
+      <group id="300A">
+        <function start="11" end="11" comment="SPURWECHSELASSISTENT" mask="00000001b">01</function>
+      </group>
+    </code>
+    <code description="Full sms display" series="S18A">
+      <group id="3001">
+        <function start="7" end="7" comment="PIM_Driving_Text_Length" mask="00001110b">whole_text</function>
+      </group>
+    </code>
+    <code description="Change Startup Emblem to BMW ///M" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="STARTUP_EMBLEM" mask="00011110b">bmw_m</function>
+      </group>
+    </code>
+    <code description="enable 1.0 on g meter" series="S18A">
+      <group id="3008">
+        <function start="5" end="5" comment="G_METER_MAX_VAL" mask="00011100b">1.0</function>
+      </group>
+    </code>
+    <code description="(2/2) Enable Automatic Lane Change Assistant (SAS3)" series="S18A">
+      <group id="300A">
+        <function start="11" end="11" comment="SPURWECHSELASSISTENT" mask="00000001b">01</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000040F9" name="KAFAS4" author="Kadir Ravshanov">
+    <code description="(2/2) GFHB - Anti-dazzle headlights - Improved dynamics" series="S18A">
+      <group id="3102">
+        <function start="6" end="6" comment="C_FLA_COUNTRY_WITH_MUTIPLE_REFLECTORS" mask="11111111b">01</function>
+        <function start="7" end="7" comment="C_FLA_US_SENSITIVITY_MODE" mask="11111111b">00</function>
+        <function start="14" end="14" comment="C_FLA_BS_ENTER_THRESH" mask="11111111b">03</function>
+        <function start="15" end="15" comment="C_FLA_BS_EXIT_THRESH" mask="11111111b">02</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00004224" name="RAM" author="Kadir Ravshanov">
+    <code description="Disable Active Sound Inside (ASD)" series="S18A">
+      <group id="3001">
+        <function start="19" end="19" comment="ASD_INSIDE" mask="00000001b">00</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000042C1" name="SAS3" author="Kadir Ravshanov">
+    <code description="ENABLE Auto Speed Limit Assist (aSLA). Req ID7 and 11-20 I-Step. See 7083, MGU, DSC 3D14 (3/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3001">
+        <function start="167" end="167" comment="C_SLA_Anzeige_Zusatztexte - Nr001_aktiviert" mask="11111111b">01</function>
+      </group>
+      <group id="3000">
+        <function start="93" end="93" comment="C_SLA_Streckenregelung_vorhanden - NR_002_vorhanden_SLA_entkoppelt" mask="11111111b">02</function>
+        <function start="112" end="115" comment="C_SLA_aSLA_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="116" end="119" comment="C_SLA_Vorausschau_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="130" end="130" comment="C_SLA_aSLA_vorhanden - Nr001_vorhanden" mask="11111111b">01</function>
+        <function start="131" end="134" comment="C_SLA_Streckenregelung_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Auto Speed Limit Assist (aSLA). See 7083, MGU, DSC 3D14 (3/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3001">
+        <function start="167" end="167" comment="C_SLA_Anzeige_Zusatztexte - Nr001_aktiviert" mask="11111111b">01</function>
+      </group>
+      <group id="3000">
+        <function start="93" end="93" comment="C_SLA_Streckenregelung_vorhanden - NR_002_vorhanden_SLA_entkoppelt" mask="11111111b">02</function>
+        <function start="112" end="115" comment="C_SLA_aSLA_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">F9, 0F, 86, 00</function>
+        <function start="116" end="119" comment="C_SLA_Vorausschau_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FB, DF, A7, C0</function>
+        <function start="130" end="130" comment="C_SLA_aSLA_vorhanden - Nr001_vorhanden" mask="11111111b">00</function>
+        <function start="131" end="134" comment="C_SLA_Streckenregelung_Land_Aktiv - 0xFFFFFFFF" mask="11111111b">FF, CF, 9F, F8</function>
+      </group>
+    </code>
+    <code description="ENABLE Traffic Light Assistant (TLA). Req ID7, 11-20 I-Step, and aSLA. See 7083, MGU, DSC 3D14 (3/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3000">
+        <function start="178" end="178" comment="C_UCC_vorhanden - Nr001_vorhanden" mask="11111111b">01</function>
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="188" end="191" comment="C_SLA_aUCC_Land_aktiv - 0xFFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Traffic Light Assistant (TLA). See 7083, MGU, DSC 3D14 (3/4)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3000">
+        <function start="178" end="178" comment="C_UCC_vorhanden - Nr000_nicht_vorhanden" mask="11111111b">00</function>
+        <function start="179" end="182" comment="C_SLA_UCC_Land_aktiv - 0xFFFFFFFF" mask="11111111b">08, 00, 00, 00</function>
+        <function start="188" end="191" comment="C_SLA_aUCC_Land_aktiv - 0xFFFFFFFF" mask="11111111b">08, 00, 00, 00</function>
+      </group>
+    </code>
+    <code description="ENABLE Driver Assistant Pro (DAP) - Unsupported Highway Exit Assistant. See BDC, MGU (3/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3000">
+        <function start="183" end="183" comment="C_QmaN_Vorhanden - nr001_vorhanden" mask="11111111b">00</function>
+        <function start="184" end="187" comment="C_SLA_QmaN_Land_aktiv - FFFFFFFF" mask="11111111b">FA, C3, 81, F8</function>
+      </group>
+    </code>
+    <code description="DISABLE Driver Assistant Pro (DAP) - Unsupported Highway Exit Assistant. See BDC, MGU (3/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3000">
+        <function start="183" end="183" comment="C_QmaN_Vorhanden - nr001_vorhanden" mask="11111111b">00</function>
+        <function start="184" end="187" comment="C_SLA_QmaN_Land_aktiv - FFFFFFFF" mask="11111111b">FA, C3, 81, F8</function>
+      </group>
+    </code>
+    <code description="ENABLE Driver Assistant Pro (DAP) - Option to form emergency lane. See BDC, MGU (3/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3000">
+        <function start="192" end="192" comment="C_RGA_Funktion - Nr001_aktiviert" mask="11111111b">01</function>
+        <function start="193" end="196" comment="C_RGA_Land_aktiv - FFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+        <function start="197" end="200" comment="C_RGA_Seitenwahl_links_Land_aktiv - FFFFFFFF" mask="11111111b">FF, FF, FF, FF</function>
+      </group>
+    </code>
+    <code description="DISABLE Driver Assistant Pro (DAP) - Option to form emergency lane. See BDC, MGU (3/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3000">
+        <function start="192" end="192" comment="C_RGA_Funktion - Nr001_aktiviert" mask="11111111b">00</function>
+        <function start="193" end="196" comment="C_RGA_Land_aktiv - FFFFFFFF" mask="11111111b">88, 88, 01, 70</function>
+        <function start="197" end="200" comment="C_RGA_Seitenwahl_links_Land_aktiv - FFFFFFFF" mask="11111111b">88, 88, 01, 70</function>
+      </group>
+    </code>
+    <code description="ENABLE Driver Assistant Pro (DAP) - Undertaking. See BDC, MGU (3/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3001">
+        <function start="160" end="160" comment="C_Rechtsueberholen_verbieten - Nr001_aktiviert" mask="11111111b">01</function>
+      </group>
+    </code>
+    <code description="DISABLE Driver Assistant Pro (DAP) - Undertaking. See BDC, MGU (3/3)" series="G005,G007,G011,G015,G020,G030">
+      <group id="3001">
+        <function start="160" end="160" comment="C_Rechtsueberholen_verbieten - Nr000_deaktiviert" mask="11111111b">00</function>
+      </group>
+    </code>
+    <code description="[WIP][3/3] Enable Automatic Lane Change Assistant" series="S18A">
+      <group id="3000">
+        <function start="137" end="137" comment="C_SWA_VORHANDEN" mask="11111111b">01</function>
+      </group>
+    </code>
+    <code description="(1/2) Enable Automatic Lane Change Assistant (HU_MGU)" series="S18A">
+      <group id="3000">
+        <function start="137" end="137" comment="C_SWA_VORHANDEN" mask="11111111b">01</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000044ED" name="BDC_BODY3" author="Kadir Ravshanov">
+    <code description="Allow closing of windows and sunroof with keyfob" series="S18A">
+      <group id="3510">
+        <function start="11" end="11" comment="FH_KOMFORTSCHLIESSUNG_FB" mask="00100000b">aktiv</function>
+      </group>
+    </code>
+    <code description="Disable front windows rollup stopping when door opened" series="S18A">
+      <group id="3510">
+        <function start="0" end="0" comment="FH_TUERAUF_STOP_MAUT" mask="00000001b">nicht_aktiv</function>
+      </group>
+    </code>
+    <code description="(2/2) Enable Independent Turn Signal" series="S18A">
+      <group id="3510">
+        <function start="19" end="19" comment="FH_FREIGABE_PWF_US" mask="00000001b">00</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00004508" name="DKOMBI4" author="Kadir Ravshanov">
+    <code description="Disable Seatbelt Status in Dash" series="S18A">
+      <group id="3000">
+        <function start="3" end="3" comment="FOND_GURTSTATUS_ENABLE" mask="00000111b">inaktiv</function>
+      </group>
+    </code>
+    <code description="[SAIL] Enable Sailing in Comfort Mode (optional)" series="S18A">
+      <group id="3000">
+        <function start="15" end="15" comment="SEGELN_IN_COMFORT_MODUS (optional)" mask="00001000b">01</function>
+      </group>
+    </code>
+    <code description="Disable Speedometer Correction" series="S18A">
+      <group id="3000">
+        <function start="1" end="1" comment="BC_V_KORREKTUR" mask="01000000b">ohne_korrektur</function>
+      </group>
+    </code>
+    <code description="Change Dash Layout and Logo to BMW M" series="S18A">
+      <group id="3001">
+        <function start="18" end="18" comment="LOGO_SCHRIFTZUG" mask="11111111b">m_logo</function>
+      </group>
+      <group id="3000">
+        <function start="53" end="53" comment="GLOBAL_LAYOUT_VARIANTE" mask="11110000b">m_gmbh</function>
+      </group>
+    </code>
+    <code description="Change Dash Layout BMW M with no logo" series="S18A">
+      <group id="3001">
+        <function start="18" end="18" comment="LOGO_SCHRIFTZUG" mask="11111111b">kein_logo</function>
+      </group>
+      <group id="3000">
+        <function start="53" end="53" comment="GLOBAL_LAYOUT_VARIANTE" mask="11110000b">m_gmbh</function>
+      </group>
+    </code>
+    <code description="Change Dash Layout and Logo to Alpina [req i-step 2019/07.xx+]" series="S18A">
+      <group id="3001">
+        <function start="18" end="18" comment="LOGO_SCHRIFTZUG" mask="11111111b">alpina</function>
+      </group>
+      <group id="3000">
+        <function start="53" end="53" comment="GLOBAL_LAYOUT_VARIANTE" mask="11110000b">alpina</function>
+      </group>
+    </code>
+    <code description="Change Dash Layout to Alpina with no logo [req i-step 2019/07.xx+]" series="S18A">
+      <group id="3001">
+        <function start="18" end="18" comment="LOGO_SCHRIFTZUG" mask="11111111b">kein_logo</function>
+      </group>
+      <group id="3000">
+        <function start="53" end="53" comment="GLOBAL_LAYOUT_VARIANTE" mask="11110000b">alpina</function>
+      </group>
+    </code>
+    <code description="Enable Assisted Driver View [req 2019/07.xx+]" series="S18A">
+      <group id="3000">
+        <function start="97" end="97" comment="SICHT_ABSICHT_ENABLE" mask="00100000b">01</function>
+        <function start="112" end="112" comment="CB_FZG_UMGEBUNG_FAS" mask="00100000b">01</function>
+        <function start="112" end="112" comment="CB_PRESELECT_NAVI_ANSICHT_FZG_UMGEBUNG" mask="01000000b">01</function>
+      </group>
+      <group id="3007">
+        <function start="29" end="29" comment="PIA_FZG_UMGEBUNG_FAS" mask="00000001b">01</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000051C9" name="IHKA4" author="Kadir Ravshanov">
+    <code description="[1/2] Enable Colder Air Conditioning" series="S18A">
+      <group id="3000">
+        <function start="11" end="11" comment="LAENDERVARIENTE" mask="00000111b">02</function>
+      </group>
+    </code>
+    <code description="[2/2] Enable Colder Air Conditioning" series="S18A">
+      <group id="3003">
+        <function start="1" end="1" comment="TEMPERATUR_OFFSET" mask="00001111b">06</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="000055D7" name="HKFM2" author="Kadir Ravshanov">
+    <code description="Enable Tailgate close with keyfob or switch (No holding)" series="S18A">
+      <group id="300B">
+        <function start="1" end="1" comment="HKL_REMOTECONTROLLIFTGATEBUTTON_BUTTON_TYPE" mask="11111111b">05</function>
+      </group>
+      <group id="3008">
+        <function start="1" end="1" comment="HKL_ROCKERSWITCHPOS1_BUTTON_TYPE" mask="11111111b">05</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00005665" name="BDC_BODY3" author="Kadir Ravshanov">
+    <code description="(1/2) Enable Independent Turn Signal" series="S18A">
+      <group id="3700">
+        <function start="20" end="21" comment="POL_L_CCM" mask="11111111b">CCM0</function>
+        <function start="22" end="22" comment="POL_L_UE_SPG_SCHUTZ" mask="00011000b">Inactive</function>
+        <function start="27" end="27" comment="POL_R_UE_SPG_SCHUTZ" mask="00011000b">Inactive</function>
+        <function start="42" end="42" comment="SML_L_UE_SPG_SCHUTZ" mask="00011000b">Inactive</function>
+        <function start="47" end="47" comment="SML_R_UE_SPG_SCHUTZ" mask="00011000b">Inactive</function>
+        <function start="60" end="61" comment="FRA_V_L_CCM" mask="11111111b">default</function>
+        <function start="65" end="66" comment="FRA_V_R_CCM" mask="11111111b">default</function>
+        <function start="122" end="122" comment="BFD_L_UE_SPG_SCHUTZ" mask="00011000b">Inactive</function>
+        <function start="127" end="127" comment="BFD_R_UE_SPG_SCHUTZ" mask="00011000b">Inactive</function>
+        <function start="130" end="131" comment="NSL_L_CCM" mask="11111111b">CCM114</function>
+        <function start="132" end="132" comment="NSL_L_UE_SPG_SCHUTZ" mask="00011000b">Active, Active</function>
+        <function start="135" end="136" comment="NSL_R_CCM" mask="11111111b">CCM129</function>
+        <function start="137" end="137" comment="NSL_R_UE_SPG_SCHUTZ" mask="00011000b">Active, Active</function>
+      </group>
+      <group id="3702">
+        <function start="1" end="1" comment="LIC_FEATURE_14" mask="01000000b">disable</function>
+      </group>
+      <group id="3703">
+        <function start="0" end="199" comment="LIC_NIVEAU_OVERRIDE_INDEX" mask="11111111b">G20_ECE_code2</function>
+      </group>
+      <group id="3704">
+        <function start="0" end="239" comment="LIC_NIVEAU_OVERRIDE_DATA_0" mask="11111111b">G20_ECE_code1</function>
+      </group>
+      <group id="3706">
+        <function start="0" end="241" comment="LIC_LOG_LAMP_2_PHYS_LAMP_INDEX" mask="11111111b">UNK_PARAM_25</function>
+      </group>
+      <group id="3707">
+        <function start="0" end="213" comment="LIC_LOG_LAMP_2_PHYS_LAMP_DATA" mask="11111111b">UNK_PARAM_25</function>
+      </group>
+      <group id="3708">
+        <function start="0" end="36" comment="LIC_VERSION_DATA" mask="11111111b">UNK_PARAM_28</function>
+      </group>
+      <group id="3709">
+        <function start="0" end="211" comment="LIC_EDGE_CUTTER_RULE_ASSIGNMENT" mask="11111111b">UNK_PARAM_3</function>
+      </group>
+    </code>
+  </cafd>
+  <cafd id="00007083" name="BDC_BODY3" author="Kadir Ravshanov">
+    <code description="Fog lights flash on alarm - Simultaneous [US Default]" series="S18A">
+      <group id="3075">
+        <function start="4" end="4" comment="FERNLICHTBLINKEN_UEBERFALLALARM_BLINKMODUS" mask="10000000b">gleichzeitig</function>
+      </group>
+    </code>
+    <code description="Fog lights flash on alarm - Alternating [Europe Default]" series="S18A">
+      <group id="3075">
+        <function start="4" end="4" comment="FERNLICHTBLINKEN_UEBERFALLALARM_BLINKMODUS" mask="10000000b">abwechseln</function>
+      </group>
+    </code>
+    <code description="Emergency Brake Force Display - Off [US Default]" series="S18A">
+      <group id="3075">
+        <function start="1" end="1" comment="GEFAHRENBREMSLICHT_TYP" mask="01100000b">nicht_aktiv</function>
+      </group>
+    </code>
+    <code description="Emergency Brake Force Display - Flashing [Europe Default]" series="S18A">
+      <group id="3075">
+        <function start="1" end="1" comment="GEFAHRENBREMSLICHT_TYP" mask="01100000b">bremslicht_blinkend</function>
+      </group>
+    </code>
+    <code description="Emergency Brake Force Display - Area Enlargement" series="S18A">
+      <group id="3075">
+        <function start="1" end="1" comment="GEFAHRENBREMSLICHT_TYP" mask="01100000b">flaechenvergroesserung</function>
+      </group>
+    </code>
+    <code description="Disable horn honk when locking doors with engine running" series="S18A">
+      <group id="3040">
+        <function start="1" end="1" comment="VAM_HORN_AT_SECURE" mask="00000010b">nicht_aktiv</function>
+      </group>
+    </code>
+    <code description="Mirror Tilt Angle 90 [default]" series="S18A">
+      <group id="3110">
+        <function start="1" end="1" comment="ASP_BORDSTEINAUTOMATIK_DELTA" mask="11111111b">5A</function>
+      </group>
+    </code>
+    <code description="Mirror Tilt Angle 80" series="S18A">
+      <group id="3110">
+        <function start="1" end="1" comment="ASP_BORDSTEINAUTOMATIK_DELTA" mask="11111111b">50</function>
+      </group>
+    </code>
+    <code description="Mirror Tilt Angle 70" series="S18A">
+      <group id="3110">
+        <function start="1" end="1" comment="ASP_BORDSTEINAUTOMATIK_DELTA" mask="11111111b">46</function>
+      </group>
+    </code>
+    <code description="Mirror Tilt Angle 59" series="S18A">
+      <group id="3110">
+        <function start="1" end="1" comment="ASP_BORDSTEINAUTOMATIK_DELTA" mask="11111111b">3B</function>
+      </group>
+    </code>
+    <code description="Change startup mode to Adaptive" series="S18A">
+      <group id="3221">
+        <function start="7" end="7" comment="FesPiaDefaultLastUserMode" mask="11111111b">0A</function>
+      </group>
+    </code>
+    <code description="Change startup mode to Sport" series="S18A">
+      <group id="3221">
+        <function start="7" end="7" comment="FesPiaDefaultLastUserMode" mask="11111111b">01</function>
+      </group>
+    </code>
+    <code description="Change startup mode to Sport Individual" series="S18A">
+      <group id="3221">
+        <function start="7" end="7" comment="FesPiaDefaultLastUserMode" mask="11111111b">03</function>
+      </group>
+    </code>
+    <code description="Change startup mode to Comfort (default)" series="S18A">
+      <group id="3221">
+        <function start="7" end="7" comment="FesPiaDefaultLastUserMode" mask="11111111b">04</function>
+      </group>
+    </code>
+    <code description="Change startup mode to Eco Pro" series="S18A">
+      <group id="3221">
+        <function start="7" end="7" comment="FesPiaDefaultLastUserMode" mask="11111111b">07</function>
+      </group>
+    </code>
+    <code description="Change startup mode to Eco Pro Individual" series="S18A">
+      <group id="3221">
+        <function start="7" end="7" comment="FesPiaDefaultLastUserMode" mask="11111111b">09</function>
+      </group>
+    </code>
+    <code description="[1/2] Enable Sport Plus Mode" series="S18A">
+      <group id="3221">
+        <function start="9" end="9" comment="FesSportWorldMode1" mask="11111111b">02</function>
+      </group>
+    </code>
+    <code description="[1/2] Enable Comfort Plus Mode" series="S18A">
+      <group id="3221">
+        <function start="12" end="12" comment="FesComfortWorldMode1" mask="11111111b">05</function>
+      </group>
+    </code>
+    <code description="[WIP][1/3] Enable Automatic Lane Change Assistant" series="S18A">
+      <group id="3420">
+        <function start="10" end="10" comment="SPURWECHSEL_ASSISTENT" mask="00000011b">01</function>
+      </group>
+    </code>
+    <code description="Enable Comfort Plus Mode options in Eco Pro Individual" series="S18A">
+      <group id="3221">
+        <function start="5" end="5" comment="FesPiaDefaultEcoWorldMode" mask="11111111b">09</function>
+        <function start="12" end="12" comment="FesComfortWorldMode1" mask="11111111b">05</function>
+        <function start="4" end="4" comment="FesPiaDefaultComfortWorldMode" mask="11111111b">05</function>
+      </group>
+    </code>
+  </cafd>
+</FDL>
