@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bmw_coding_notes vehicle="BMW" status="draft">
+  <metadata>
+    <title>BMW Coding Notes</title>
+    <head_unit>HU_xxx</head_unit>
+    <notes>Replace HU_xxx with your specific head unit identifier before applying.</notes>
+  </metadata>
+  <coding_entries>
+    <entry id="steering_wheel_heating_auto" category="comfort">
+      <module>HU_xxx</module>
+      <feature>Steering wheel heating auto-activation</feature>
+      <parameter>STH_AUTO_AKTIVIERUNG</parameter>
+      <value>aktiv</value>
+      <description>Auto-activates steering wheel heating in cold conditions.</description>
+    </entry>
+    <entry id="seat_heating_auto" category="comfort">   
+      <module>HU_xxx</module>
+      <feature>Seat heating auto-activation</feature>
+      <parameter>SITZHEIZUNG_AUTO_AKTIVIERUNG</parameter>
+      <value>aktiv</value>
+      <description>Auto-activates seat heating in cold conditions.</description>
+    </entry>
+    <entry id="seat_ventilation_auto" category="comfort">
+      <module>HU_xxx</module>
+      <feature>Seat cooling/ventilation auto-activation</feature>
+      <parameter>SITZBELUEFTUNG_AUTO_AKTIVIERUNG</parameter>
+      <value>aktiv</value>
+      <description>Auto-activates seat ventilation/cooling in warm conditions.</description>
+    </entry>
+  </coding_entries>
+</bmw_coding_notes>
